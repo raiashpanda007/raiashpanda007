@@ -1,0 +1,28 @@
+name: commit hours
+
+on:
+  schedule:
+    - cron: "17 21 * * 0" # Mondays, 02:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count commits and redraw the chart
+        run: python3 scripts/hours.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if it changed
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: redraw commit hours"
+          git push
