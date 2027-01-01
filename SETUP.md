@@ -43,16 +43,18 @@ GitHub pauses scheduled workflows in public repos after 60 days without activity
 ## What to update by hand
 
 - **A new project in the hero chart:** add a line to `PROJECTS` in `scripts/draw.py`, move `END` forward if needed, and run `python3 scripts/draw.py`. Update the image's alt text in the README too.
-- **orbit:** when it can run workloads, change its paragraph and remove "being built now". In `draw.py`, the `building` flag draws the hollow marker.
-- **Learning now:** change it when the topic changes. An outdated "currently learning" section is worse than none.
-- **First line:** change it when you graduate.
+- **orbit:** when it can run workloads, change its text in `TILES`. In `draw.py`, the `building` flag draws the hollow marker.
+- **Learning now:** edit `TRACK` in `scripts/draw.py`. Change it when the topic changes. An outdated "currently learning" section is worse than none.
+- **A new skill or a new place you used one:** edit `SKILLS` in `scripts/draw.py`, run `python3 scripts/draw.py`, and update the image's alt text.
+- **Project tiles:** the name, one-line fact and picture are in `TILES` in `scripts/draw.py`.
+- **Job changes:** the intro, "Where I've been", `JOBS` in `scripts/draw.py`, and the role line in `hero()`.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `assets/*.svg` | Each graphic in dark, light, and phone-size (`-sm`) versions |
-| `scripts/draw.py` | Draws the hero and the packet diagram |
+| `assets/*.svg` | Each graphic in dark and light, most with a phone-size (`-sm`) version |
+| `scripts/draw.py` | Draws the everything except the hours chart |
 | `scripts/hours.py` | Counts commits and draws the hours chart |
 | `scripts/glyphs.json` | JetBrains Mono letter outlines, because web fonts don't load in README images |
 | `scripts/JetBrainsMono-OFL.txt` | The font's licence, which has to stay with the outlines |
